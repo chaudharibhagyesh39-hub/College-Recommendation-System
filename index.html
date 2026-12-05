@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CollegeFinder | Your Maharashtra Engineering College Guide</title>
+  <meta name="description" content="Explore Maharashtra engineering colleges, compare FE and DSE cutoff data, and build your college shortlist with CollegeFinder.">
+
+  <!-- Optional web font. If you are offline, the browser simply uses a fallback font. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Premium visual system -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER / NAVIGATION ============ -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a href="#home" class="logo" aria-label="CollegeFinder home">
+        <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#3b4cca"/>
+          <path d="M16 7 5 12.5 16 18l9-4.5V21h2v-8.5L16 7Z" fill="#fff"/>
+          <path d="M9 17v4.2c0 1.6 3.1 3.3 7 3.3s7-1.7 7-3.3V17l-7 3.5L9 17Z" fill="#c7cbff"/>
+        </svg>
+        <span class="logo-text">College<span>Finder</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link" data-screen="home">Home</a></li>
+        <li><a href="#finder" class="nav-link" data-screen="finder">Find College</a></li>
+        <li>
+          <a href="#favourites" class="nav-link" data-screen="favourites">Favourites
+            <span class="badge" id="favCountBadge" aria-label="Saved colleges">0</span>
+          </a>
+        </li>
+        <li><a href="#about" class="nav-link" data-screen="about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ REDESIGNED HOME HERO ============ -->
+    <section class="hero hero-redesigned" id="home" aria-labelledby="heroTitle">
+      <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+      <div class="hero-grid container">
+        <div class="hero-text">
+          <p class="hero-eyebrow"><span class="eyebrow-dot"></span> MAHARASHTRA ENGINEERING ADMISSIONS · 2026–27</p>
+          <h1 id="heroTitle">Your future starts<br><span>with the right college.</span></h1>
+          <p class="hero-intro">Explore engineering colleges with clear cutoff data, compare your options, and build a shortlist that feels right for you.</p>
+          <form class="quick-search hero-search-card" id="quickSearchForm" novalidate aria-label="Quick search">
+            <div class="field">
+              <label for="quickBranch">Preferred branch</label>
+              <select id="quickBranch" name="quickBranch">
+                <option value="All">Any branch</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="AI & ML">AI &amp; ML</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Civil">Civil</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="quickCity">Preferred city</label>
+              <input type="text" id="quickCity" name="quickCity" placeholder="Any city or e.g. Pune" autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-primary hero-search-button"><span>Explore colleges</span><span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="hero-trust-row">
+            <span><span class="trust-check">✓</span> FE + DSE cutoff data</span>
+            <span><span class="trust-check">✓</span> Compare colleges</span>
+            <span><span class="trust-check">✓</span> Save your shortlist</span>
+          </div>
+        </div>
+        <div class="hero-visual hero-showcase" aria-label="College discovery illustration">
+          <div class="showcase-orbit orbit-a"></div><div class="showcase-orbit orbit-b"></div>
+          <div class="showcase-main-card">
+            <div class="showcase-card-top"><span class="showcase-mini-logo">CF</span><span class="showcase-label">COLLEGE SPOTLIGHT</span><span class="showcase-star">✦</span></div>
+            <div class="showcase-campus-art" aria-hidden="true">
+              <div class="art-sun"></div><div class="art-cloud cloud-one"></div><div class="art-cloud cloud-two"></div>
+              <div class="art-tree tree-left"></div><div class="art-tree tree-right"></div>
+              <div class="art-building"><div class="art-roof"></div><div class="art-columns"><i></i><i></i><i></i><i></i><i></i></div><div class="art-steps"></div></div>
+              <div class="art-ground"></div>
+            </div>
+            <div class="showcase-card-info"><div><span class="showcase-overline">FEATURED PROFILE</span><h3>Government College of Engineering</h3><p>Amravati, Maharashtra</p></div><span class="showcase-arrow">↗</span></div>
+          </div>
+          <div class="floating-note note-cutoff"><span class="note-icon">↗</span><div><strong>Cutoff clarity</strong><small>Know the admission metric</small></div></div>
+          <div class="floating-note note-save"><span class="note-icon note-heart">♡</span><div><strong>Your shortlist</strong><small>Compare your favourites</small></div></div>
+          <div class="hero-visual-caption"><span class="caption-line"></span> Make a confident next move</div>
+        </div>
+      </div>
+      <div class="hero-bottom-line" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ CURATED TOP COLLEGES ============ -->
+    <section class="section section-tinted" id="top-colleges" aria-labelledby="topCollegesTitle">
+      <div class="container">
+        <div class="results-header">
+          <div>
+            <h2 id="topCollegesTitle">Top Maharashtra Engineering Colleges</h2>
+            <p class="section-sub">Explore a curated shortlist from the official 2026–27 FE CAP institute directory.</p>
+          </div>
+          <div class="field sort-field">
+            <label for="topCollegeCount">Show colleges</label>
+            <select id="topCollegeCount" name="topCollegeCount">
+              <option value="10">Top 10 colleges</option>
+              <option value="20">Top 20 colleges</option>
+              <option value="50">Top 50 colleges</option>
+            </select>
+          </div>
+        </div>
+        <p class="notice" id="topCollegeSummary">Showing the curated shortlist.</p>
+        <div class="card-grid" id="topCollegeGrid"></div>
+        <div class="official-directory-panel" style="margin-top:24px;padding:22px;border:1px solid var(--border-color, #dbe3ef);border-radius:16px;background:var(--surface, #fff)">
+          <h3>Need the complete list?</h3>
+          <p class="section-sub">The Top 50 is a curated browsing shortlist. Use Find Colleges for cutoff-based results extracted from 2,252 course entries in the uploaded CAP Round I PDF.</p>
+          <a class="btn btn-primary" href="https://fe2026.mahacet.org/StaticPages/frmInstituteList?did=1884" target="_blank" rel="noopener noreferrer">Open complete official directory ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOME: POPULAR BRANCHES ============ -->
+    <section class="section" id="popular" aria-labelledby="popularTitle">
+      <div class="container">
+        <h2 id="popularTitle">Popular branches</h2>
+        <p class="section-sub">Choose a branch to start a search.</p>
+        <!-- Step 3 fills this list from script.js -->
+        <div class="branch-grid" id="popularBranches"></div>
+      </div>
+    </section>
+
+    <!-- ============ HOME: FEATURED COLLEGES ============ -->
+    <section class="section section-tinted" id="featured" aria-labelledby="featuredTitle">
+      <div class="container">
+        <h2 id="featuredTitle">Featured colleges</h2>
+        <p class="section-sub">
+          Find Colleges uses the uploaded Maharashtra CET Cell 2026–27 CAP Round I PDF: cutoff percentiles are read from the values in parentheses and matched by branch and category.
+        </p>
+        <!-- Featured subset from the local dataset -->
+        <div class="card-grid" id="featuredColleges"></div>
+        <div class="official-directory-panel" style="margin-top:24px;padding:22px;border:1px solid var(--border-color, #dbe3ef);border-radius:16px;background:var(--surface, #fff)">
+          <h3>Browse the complete official Maharashtra college directory</h3>
+          <p class="section-sub">Use the Top 10 / Top 20 / Top 50 shortlist above for quick exploration. The complete 2026–27 FE CAP institute list remains available on the official CET Cell website.</p>
+          <a class="btn btn-primary" href="https://fe2026.mahacet.org/StaticPages/frmInstituteList?did=1884" target="_blank" rel="noopener noreferrer">Open all colleges on CET Cell ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOME: HOW IT WORKS ============ -->
+    <section class="section" id="how-it-works" aria-labelledby="howTitle">
+      <div class="container">
+        <h2 id="howTitle">How it works</h2>
+        <ol class="steps">
+          <li class="step">
+            <h3>Enter your details</h3>
+            <p>Add your marks, exam result, category, preferred branch, city and budget.</p>
+          </li>
+          <li class="step">
+            <h3>Get matching colleges</h3>
+            <p>We compare your MHT-CET percentile with the selected category’s historical cutoff for each branch.</p>
+          </li>
+          <li class="step">
+            <h3>Save and verify</h3>
+            <p>Save favourites, read the details, then confirm everything on the official website.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FIND COLLEGES: FORM ============ -->
+    <section class="section section-tinted" id="finder" aria-labelledby="finderTitle">
+      <div class="container">
+        <h2 id="finderTitle">Find colleges</h2>
+        <p class="section-sub">Fields marked with * are required.</p>
+
+        <form class="student-form" id="studentForm" novalidate>
+
+          <fieldset>
+            <legend>Your admission details</legend>
+
+            <div class="field">
+              <label for="admissionRoute">Admission route *</label>
+              <select id="admissionRoute" name="admissionRoute" required>
+                <option value="FE">First Year Engineering (FE, after 12th)</option>
+                <option value="DSE">Direct Second Year (DSE, after diploma)</option>
+              </select>
+              <small class="hint">Separate official 2026–27 FE and DSE CAP Round I cutoff PDFs are loaded for the selected route.</small>
+            </div>
+
+            <div class="field">
+              <label for="percentage" id="percentageLabel">MHT-CET percentile *</label>
+              <input type="number" id="percentage" name="percentage" min="0" max="100" step="0.01"
+                     inputmode="decimal" placeholder="e.g. 80.25" aria-describedby="percentageError percentageHint" required>
+              <small id="percentageHint" class="hint">Enter your MHT-CET percentile from the scorecard, NOT your HSC percentage. The PDF values in parentheses are merit percentiles.</small>
+              <span class="error" id="percentageError" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="category">Category *</label>
+              <select id="category" name="category" aria-describedby="categoryError" required>
+                <option value="">Select category</option>
+                <option value="Open">Open / General</option>
+                <option value="OBC">OBC</option>
+                <option value="SC">SC</option>
+                <option value="ST">ST</option>
+                <option value="VJ">VJ / DT-A</option>
+                <option value="NT-B">NT-B</option>
+                <option value="NT-C">NT-C</option>
+                <option value="NT-D">NT-D</option>
+                <option value="SEBC">SEBC</option>
+                <option value="EWS">EWS</option>
+                <option value="Other">Other / not mapped</option>
+              </select>
+              <span class="error" id="categoryError" role="alert"></span>
+            </div>
+          </fieldset>
+
+          <p class="notice" id="routeInfo">FE mode is ready. Results compare MHT-CET percentile against the 2026–27 CAP Round I PDF. This is an estimate, not an admission guarantee.</p>
+
+          <fieldset>
+            <legend>Your preferences</legend>
+
+            <div class="field">
+              <label for="branch">Preferred branch *</label>
+              <select id="branch" name="branch" aria-describedby="branchError" required>
+                <option value="All">All branches</option>
+                <option value="Computer Science">Computer Science / Computer Engineering</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="AI & ML">AI &amp; ML</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Civil">Civil</option>
+                <option value="Electrical">Electrical</option>
+              </select>
+              <span class="error" id="branchError" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="state">Preferred state *</label>
+              <select id="state" name="state" aria-describedby="stateError" required>
+                <option value="">Select state</option>
+                <option value="Any">Any state</option>
+                <option value="Maharashtra">Maharashtra</option>
+              </select>
+              <span class="error" id="stateError" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="city">Preferred city</label>
+              <input type="text" id="city" name="city" placeholder="Leave empty for any city" autocomplete="off">
+              <small class="hint">Optional. Leave empty to see every city in the chosen state.</small>
+            </div>
+
+            <div class="field">
+              <label for="budget">Maximum annual budget (₹, optional)</label>
+              <input type="number" id="budget" name="budget" min="0" step="1000"
+                     inputmode="numeric" placeholder="e.g. 150000" aria-describedby="budgetError budgetHint">
+              <small id="budgetHint" class="hint">Fees are not in the cutoff PDF, so this filter is not applied in this version.</small>
+              <span class="error" id="budgetError" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="hostel">Hostel</label>
+              <select id="hostel" name="hostel">
+                <option value="any">No preference</option>
+                <option value="yes">I need a hostel</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Find Colleges</button>
+            <button type="reset" class="btn btn-secondary" id="resetBtn">Clear form</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ FIND COLLEGES: RESULTS ============ -->
+    <section class="section" id="results" aria-labelledby="resultsTitle" aria-live="polite" hidden>
+      <div class="container">
+        <div class="results-header">
+          <div>
+            <h2 id="resultsTitle">Your matches</h2>
+            <p class="section-sub" id="resultsSummary"></p>
+          </div>
+
+          <div class="field sort-field">
+            <label for="sortSelect">Sort by</label>
+            <select id="sortSelect">
+              <option value="best">Closest to my percentile</option>
+              <option value="cutoff-high">Cutoff: high to low</option>
+              <option value="cutoff-low">Cutoff: low to high</option>
+              <option value="name">College name (A–Z)</option>
+            </select>
+          </div>
+          <div class="field sort-field">
+            <label for="resultsLimit">Show results</label>
+            <select id="resultsLimit">
+              <option value="10">Top 10 matches</option>
+              <option value="20">Top 20 matches</option>
+              <option value="50" selected>Top 50 matches</option>
+              <option value="100">Top 100 matches</option>
+              <option value="all">All matches</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="notice">
+          Results are filtered by selected category, branch and MHT-CET percentile using the uploaded 2026–27 CAP Round I cutoff PDF. Only courses with a matching published cutoff within 5 percentile points of your score are shown. This is a historical estimate, not an admission guarantee.
+        </p>
+
+        <div class="card-grid" id="resultsGrid"></div>
+
+        <!-- Shown when nothing matches -->
+        <div class="empty-state" id="emptyState" hidden>
+          <h3>No colleges match yet</h3>
+          <p>No course in the selected cutoff PDF matched your score, category, branch and city filters. Try All branches or clear the city filter, and confirm you entered the score metric for your admission route.</p>
+          <a class="btn btn-secondary" href="https://fe2026.mahacet.org/StaticPages/frmInstituteList?did=1884" target="_blank" rel="noopener noreferrer">Browse the official full institute list ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAVOURITES ============ -->
+    <section class="section section-tinted" id="favourites" aria-labelledby="favTitle">
+      <div class="container">
+        <h2 id="favTitle">Your favourites</h2>
+        <p class="section-sub">Saved in this browser, so they are still here after you refresh.</p>
+
+        <div class="card-grid" id="favouritesGrid"></div>
+
+        <div class="empty-state" id="favouritesEmpty">
+          <h3>No favourites yet</h3>
+          <p>Select "Add to Favourites" on any college card and it will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="container about-grid">
+        <div>
+          <h2 id="aboutTitle">About CollegeFinder</h2>
+          <p>
+            CollegeFinder helps students discover colleges that fit their branch, location and budget.
+            Enter your details, review the matches and the reasons behind them, open a college's details,
+            and save the ones you want to look into further.
+          </p>
+          <p>
+            This is a browser-based learning project using the Maharashtra CET Cell's published institute directory. It has no account system and sends nothing to a server.
+          </p>
+        </div>
+
+        <aside class="disclaimer" aria-label="Disclaimer">
+          <h3>Please read</h3>
+          <ul>
+            <li>The uploaded 2026–27 FE CAP Round I PDF has been parsed into course-level cutoff records. Values in parentheses are merit percentiles; the number before parentheses is the merit number.</li>
+            <li>The searchable dataset contains 2,252 course/branch entries and 35,881 cutoff values from 379 institutes found in this PDF. It does not represent institutes with no cutoff row in this file.</li>
+            <li>Only FE/MHT-CET is currently supported by this PDF. DSE needs a separate Direct Second Year cutoff source. Class 12 marks are not interchangeable with MHT-CET percentile.</li>
+            <li>Cutoffs change every year. Nothing here guarantees admission.</li>
+            <li>Always confirm branches, fees, cutoffs and eligibility on the official college website, CET Cell FE portal and DSE portal.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ COLLEGE DETAILS MODAL ============ -->
+  <dialog class="modal" id="detailsModal" aria-labelledby="modalTitle">
+    <div class="modal-inner">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close details">&times;</button>
+      <!-- Step 3 fills this area with the selected college's information -->
+      <div id="modalContent">
+        <h2 id="modalTitle">College details</h2>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-logo">College<span>Finder</span></p>
+        <p>A simple tool to explore colleges and build a shortlist.</p>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#finder">Find Colleges</a></li>
+          <li><a href="#favourites">Favourites</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h3>Contact</h3>
+        <!-- Replace with your own contact details -->
+        <p>Email: <a href="https://fe2026.mahacet.org/StaticPages/frmInstituteList?did=1884" target="_blank" rel="noopener noreferrer">Official CET Cell institute list</a></p>
+        <p>Replace this address with your own.</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>
+        Disclaimer: recommendations compare the uploaded 2026–27 CAP Round I merit percentiles. Home-university eligibility, seat type, gender/ladies seats, fees, later CAP rounds and yearly changes can affect outcomes. Verify details with CET Cell before applying.
+      </p>
+      <p>&copy; <span id="year">2026</span> CollegeFinder</p>
+    </div>
+  </footer>
+
+  <script src="cutoff-data.js" defer></script>
+  <script src="dse-cutoff-data.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
